@@ -256,13 +256,30 @@ transition:transform .5s cubic-bezier(.5,-.6,.5,1),opacity .4s .25s}
 .pseal.e6{animation:rise .9s cubic-bezier(.2,.7,.2,1) 1.9s both,glow 2.6s ease-in-out 3s infinite}
 @keyframes glow{50%{box-shadow:0 0 0 .6cqw #0d0a06,0 0 0 .9cqw #f6e1a0,0 1.4cqw 3cqw rgba(0,0,0,.6),0 0 9cqw rgba(255,200,100,.75)}}
 .phint{margin:1.6cqw 0 0;font:400 2.3cqw/1 "Poiret One",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#c9b88f}
+.beams{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.beams i{position:absolute;bottom:-10%;width:60vmax;height:140vh;transform-origin:50% 100%;will-change:transform;
+background:conic-gradient(from -8deg at 50% 100%,transparent 0deg,rgba(255,214,150,.13) 4deg,rgba(255,214,150,.04) 12deg,transparent 16deg)}
+.beams i:first-child{left:-18vmax;animation:sweepL 9s ease-in-out infinite alternate}
+.beams i:last-child{right:-18vmax;animation:sweepR 9s ease-in-out -4.5s infinite alternate}
+@keyframes sweepL{from{transform:rotate(-12deg)}to{transform:rotate(26deg)}}
+@keyframes sweepR{from{transform:rotate(12deg)}to{transform:rotate(-26deg)}}
+.dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.dust i{position:absolute;bottom:-3%;width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px 1px rgba(255,210,120,.8);opacity:0;will-change:transform,opacity;animation:rise2 14s linear infinite}
+@keyframes rise2{0%{transform:translateY(0);opacity:0}10%{opacity:.9}80%{opacity:.6}100%{transform:translateY(-105vh) translateX(30px);opacity:0}}
+.ip.dance{animation:pcup 1.6s cubic-bezier(.2,.8,.2,1) .6s both,drift 22s ease-in-out 2.2s infinite alternate!important}
+@keyframes drift{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+.poster::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,236,190,.10) 48%,rgba(255,236,190,.18) 50%,rgba(255,236,190,.10) 52%,transparent 60%) no-repeat;background-size:250% 100%;background-position:120% 0;animation:sheen 7s ease-in-out 3s infinite}
+@keyframes sheen{0%{background-position:120% 0}35%,100%{background-position:-20% 0}}
+.pc{animation:pcup 1.4s cubic-bezier(.2,.8,.2,1) 1.2s both,breathe 7s ease-in-out 3s infinite}
+.pc.r{animation-delay:1.35s,4.5s}
+#intro.gone .beams,#intro.gone .dust{opacity:0;transition:opacity .6s}
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .confetti i{position:absolute;top:-4%;width:8px;height:14px;background:linear-gradient(180deg,#fbe9b0,#b8892f);opacity:.7;will-change:transform;animation:fall 8s linear infinite}
 .confetti i:nth-child(3n){width:6px;height:6px;border-radius:50%;background:#f6e1a0}
 .confetti i:nth-child(4n){width:3px;height:22px;background:#d9b35f}
 @keyframes fall{from{transform:translateY(-5vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
 .ip{position:absolute;z-index:1;pointer-events:none;height:auto;max-width:none;will-change:transform}
-.ip.dance{left:50%;bottom:-1vh;width:min(1400px,120vw);translate:-50% 0;opacity:.6;animation:pcup 1.6s cubic-bezier(.2,.8,.2,1) .6s both}
+.ip.dance{left:50%;bottom:-1vh;width:min(1400px,120vw);translate:-50% 0;opacity:.5;animation:pcup 1.6s cubic-bezier(.2,.8,.2,1) .6s both}
 .ip.car{bottom:9vh;width:min(30vw,430px);z-index:2}
 .ip.car.l{left:-2vw;animation:driveL 2.2s cubic-bezier(.2,.8,.2,1) .4s both}.ip.car.r{right:-2vw;animation:driveR 2.2s cubic-bezier(.2,.8,.2,1) .5s both}
 @keyframes driveL{from{transform:translateX(-60vw)}}@keyframes driveR{from{transform:translateX(60vw)}}
@@ -343,11 +360,8 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
 
 <!-- ============ OPENING ============ -->
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
- <div class="confetti" aria-hidden="true"><i style="left:0%;animation-delay:0.00s;animation-duration:7s"></i><i style="left:37%;animation-delay:8.27s;animation-duration:8s"></i><i style="left:74%;animation-delay:7.54s;animation-duration:9s"></i><i style="left:11%;animation-delay:6.81s;animation-duration:10s"></i><i style="left:48%;animation-delay:6.08s;animation-duration:11s"></i><i style="left:85%;animation-delay:5.35s;animation-duration:7s"></i><i style="left:22%;animation-delay:4.62s;animation-duration:8s"></i><i style="left:59%;animation-delay:3.89s;animation-duration:9s"></i><i style="left:96%;animation-delay:3.16s;animation-duration:10s"></i><i style="left:33%;animation-delay:2.43s;animation-duration:11s"></i><i style="left:70%;animation-delay:1.70s;animation-duration:7s"></i><i style="left:7%;animation-delay:0.97s;animation-duration:8s"></i><i style="left:44%;animation-delay:0.24s;animation-duration:9s"></i><i style="left:81%;animation-delay:8.51s;animation-duration:10s"></i><i style="left:18%;animation-delay:7.78s;animation-duration:11s"></i><i style="left:55%;animation-delay:7.05s;animation-duration:7s"></i><i style="left:92%;animation-delay:6.32s;animation-duration:8s"></i><i style="left:29%;animation-delay:5.59s;animation-duration:9s"></i><i style="left:66%;animation-delay:4.86s;animation-duration:10s"></i><i style="left:3%;animation-delay:4.13s;animation-duration:11s"></i><i style="left:40%;animation-delay:3.40s;animation-duration:7s"></i><i style="left:77%;animation-delay:2.67s;animation-duration:8s"></i></div>
- <img class="ip champ" src="assets/champagne.webp" width="700" height="849" alt="">
- <img class="ip gramo" src="assets/gramophone.webp" width="700" height="944" alt="">
- <img class="ip car l" src="assets/car.webp" width="1000" height="367" alt="">
- <img class="ip car r" src="assets/car-l.webp" width="1000" height="367" alt="">
+ <div class="beams" aria-hidden="true"><i></i><i></i></div>
+ <div class="dust" aria-hidden="true"><i style="left:7%;animation-delay:0.00s;animation-duration:11s;--s:2px"></i><i style="left:48%;animation-delay:12.63s;animation-duration:13s;--s:3px"></i><i style="left:89%;animation-delay:11.26s;animation-duration:15s;--s:4px"></i><i style="left:30%;animation-delay:9.89s;animation-duration:17s;--s:2px"></i><i style="left:71%;animation-delay:8.52s;animation-duration:19s;--s:3px"></i><i style="left:12%;animation-delay:7.15s;animation-duration:21s;--s:4px"></i><i style="left:53%;animation-delay:5.78s;animation-duration:11s;--s:2px"></i><i style="left:94%;animation-delay:4.41s;animation-duration:13s;--s:3px"></i><i style="left:35%;animation-delay:3.04s;animation-duration:15s;--s:4px"></i><i style="left:76%;animation-delay:1.67s;animation-duration:17s;--s:2px"></i><i style="left:17%;animation-delay:0.30s;animation-duration:19s;--s:3px"></i><i style="left:58%;animation-delay:12.93s;animation-duration:21s;--s:4px"></i><i style="left:99%;animation-delay:11.56s;animation-duration:11s;--s:2px"></i><i style="left:40%;animation-delay:10.19s;animation-duration:13s;--s:3px"></i><i style="left:81%;animation-delay:8.82s;animation-duration:15s;--s:4px"></i><i style="left:22%;animation-delay:7.45s;animation-duration:17s;--s:2px"></i><i style="left:63%;animation-delay:6.08s;animation-duration:19s;--s:3px"></i><i style="left:4%;animation-delay:4.71s;animation-duration:21s;--s:4px"></i><i style="left:45%;animation-delay:3.34s;animation-duration:11s;--s:2px"></i><i style="left:86%;animation-delay:1.97s;animation-duration:13s;--s:3px"></i><i style="left:27%;animation-delay:0.60s;animation-duration:15s;--s:4px"></i><i style="left:68%;animation-delay:13.23s;animation-duration:17s;--s:2px"></i><i style="left:9%;animation-delay:11.86s;animation-duration:19s;--s:3px"></i><i style="left:50%;animation-delay:10.49s;animation-duration:21s;--s:4px"></i><i style="left:91%;animation-delay:9.12s;animation-duration:11s;--s:2px"></i><i style="left:32%;animation-delay:7.75s;animation-duration:13s;--s:3px"></i></div>
  <img class="ip dance" src="assets/dancers.webp" width="1800" height="582" alt="">
  <div class="poster">
   <svg class="pframe" viewBox="0 0 600 882" preserveAspectRatio="none" aria-hidden="true">
@@ -439,7 +453,6 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
 <!-- ============ LETTER ============ -->
 <section id="letter" class="band" aria-labelledby="letT">
  <div class="wrap">
-  <img class="side champ2 rv" src="assets/champagne.webp" width="700" height="849" alt="" aria-hidden="true"><img class="side gramo2 rv" src="assets/gramophone.webp" width="700" height="944" alt="" aria-hidden="true">
   <article class="letterbox rv">
    <img src="assets/fan.webp" alt="" width="1000" height="816" class="lt-fan">
    <p class="lt-greet" id="letT">Warm greetings!</p>
@@ -481,7 +494,6 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
 <!-- ============ DIRECTIONS ============ -->
 <section id="directions" class="band" aria-labelledby="dirT" style="background:linear-gradient(180deg,transparent,#140f08 25%,#140f08 75%,transparent)">
  <div class="wrap">
-  <img class="drive rv" src="assets/car.webp" width="1000" height="367" alt="" aria-hidden="true">
   <h2 class="h2 rv" id="dirT">Getting <span class="gold">there</span></h2>
   <p class="lead">Bayanihan, Pearlmont Hotel · Limketkai Drive, Brgy. 31, Cagayan de Oro City</p>
   <div class="dir rv">

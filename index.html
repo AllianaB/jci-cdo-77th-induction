@@ -36,7 +36,7 @@ img{max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--gh);outline-offset:3px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(4vw,16px);background:rgba(11,10,8,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(4vw,16px);background:rgba(11,10,8,.97);border-bottom:1px solid var(--line)}
 .nav img{height:38px;width:auto;display:block}
 .nav nav{display:flex;gap:26px;flex-wrap:wrap}
 .nav nav a{font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--mut)}
@@ -48,10 +48,10 @@ img{max-width:100%;height:auto}
 .card{position:relative;max-width:1240px;margin:0 auto;border:1px solid var(--g);outline:1px solid var(--line);outline-offset:-10px;background:radial-gradient(ellipse at 50% 40%,#4a3313 0,#24180a 45%,#0e0a06 100%);overflow:hidden;isolation:isolate}
 .card::before{content:"";position:absolute;inset:18px;border:1px solid var(--line);pointer-events:none;z-index:3;
 clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px),0 28px)}
-.rays{position:absolute;left:50%;top:42%;width:1500px;height:1500px;translate:-50% -50%;z-index:-1;opacity:.32;animation:spin 140s linear infinite}
-.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,80,.22),transparent 65%);z-index:-1;animation:flick 4s ease-in-out infinite alternate}
-@keyframes flick{to{opacity:.6;scale:1.08}}
-.hfan{position:absolute;width:min(40%,520px);z-index:-1;opacity:.5;bottom:30%;filter:saturate(.9) brightness(.85)}
+.rays{position:absolute;left:50%;top:42%;width:1500px;height:1500px;margin:-750px 0 0 -750px;z-index:-1;opacity:.32;border-radius:50%;background:repeating-conic-gradient(rgba(217,179,95,.32) 0 1.6deg,transparent 1.6deg 7.5deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 70%);mask:radial-gradient(circle,#000 10%,transparent 70%);will-change:transform;animation:spin 180s linear infinite}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,80,.22),transparent 65%);z-index:-1;will-change:opacity;animation:flick 4s ease-in-out infinite alternate}
+@keyframes flick{to{opacity:.55}}
+.hfan{position:absolute;width:min(40%,520px);z-index:-1;opacity:.45;bottom:30%}
 .hfan.l{left:-8%;rotate:-18deg}.hfan.r{right:-8%;rotate:18deg}
 body.open .hfan{animation:fanopen 1.8s cubic-bezier(.2,.8,.2,1) .7s both}
 @keyframes fanopen{from{clip-path:polygon(50% 64%,50% 64%,50% 0,50% 0);opacity:0}to{clip-path:polygon(50% 64%,-20% 120%,-20% -40%,120% -40%,120% 120%);opacity:.5}}
@@ -62,7 +62,7 @@ body.open .hfan{animation:fanopen 1.8s cubic-bezier(.2,.8,.2,1) .7s both}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:0 8px;padding:34px 30px 40px}
 .person{position:relative;align-self:end;display:flex;justify-content:center}
 .person img{display:block;width:auto;max-width:100%;height:min(660px,62vw);object-fit:contain;transform-origin:50% 100%;animation:breathe 7s ease-in-out infinite;
-filter:drop-shadow(0 0 1.5px rgba(255,226,160,.55)) drop-shadow(0 0 18px rgba(255,190,90,.18)) drop-shadow(0 26px 28px rgba(0,0,0,.7))}
+will-change:transform}
 .figR img{animation-delay:-3.5s}
 .person::after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);z-index:-1}
 @keyframes breathe{50%{scale:1.006 1.012}}
@@ -73,7 +73,7 @@ filter:drop-shadow(0 0 1.5px rgba(255,226,160,.55)) drop-shadow(0 0 18px rgba(25
 .center{text-align:center;padding-bottom:20px;align-self:center}
 .logo{height:64px;width:auto;margin:0 auto 18px;display:block}
 .inv{font:400 clamp(30px,3.2vw,42px)/1.1 var(--script);color:var(--gh);margin:0}
-.num{font:400 clamp(90px,11vw,150px)/.95 var(--serif);margin:6px 0 0;filter:drop-shadow(0 0 22px rgba(233,197,110,.35))}
+.num{font:400 clamp(90px,11vw,150px)/.95 var(--serif);margin:6px 0 0}
 .num sup{font-size:.36em;vertical-align:.95em;margin-left:4px}
 h1{margin:8px 0 0;font:400 clamp(26px,3.2vw,42px)/1.12 var(--serif);letter-spacing:.06em;text-wrap:balance}
 .div{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;color:var(--g);font:400 clamp(15px,1.5vw,19px)/1 var(--sans);letter-spacing:.5em;text-indent:.5em}
@@ -202,7 +202,7 @@ footer .credit{margin:22px 0 0;font-size:14px;color:var(--mut)}
 #intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#5a3c14 0,#2a1b09 40%,#0a0704 80%);transition:opacity .8s .2s,visibility .8s .2s}
 #intro.gone{opacity:0;visibility:hidden;transition-delay:1.5s}
 .stage{position:relative;width:min(460px,90vw);text-align:center}
-.ifan{position:absolute;width:min(400px,64vw);top:8%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));z-index:0;opacity:.9;animation:ifan 1.6s cubic-bezier(.2,.8,.2,1) both}
+.ifan{position:absolute;width:min(400px,64vw);top:8%;z-index:0;opacity:.9;animation:ifan 1.6s cubic-bezier(.2,.8,.2,1) both}
 .ifan.l{right:50%;rotate:-24deg}.ifan.r{left:50%;rotate:24deg;animation-delay:.15s}
 @keyframes ifan{from{clip-path:polygon(50% 64%,50% 64%,50% 0,50% 0);opacity:0}to{clip-path:polygon(50% 64%,-20% 120%,-20% -40%,120% -40%,120% 120%);opacity:.9}}
 .itop{position:relative;z-index:2;margin:0 0 18px;font:400 clamp(40px,9vw,58px)/1 var(--script);color:var(--gh);text-shadow:0 2px 10px #000,0 0 30px rgba(255,200,110,.55);animation:rise 1s .2s both}
@@ -223,7 +223,7 @@ footer .credit{margin:22px 0 0;font-size:14px;color:var(--mut)}
 clip-path:polygon(50% 0,58% 5%,67% 3%,73% 10%,82% 11%,85% 19%,93% 24%,92% 33%,98% 40%,95% 49%,99% 58%,93% 65%,94% 75%,86% 80%,83% 89%,74% 90%,67% 97%,58% 95%,50% 100%,42% 95%,33% 97%,26% 90%,17% 89%,14% 80%,6% 75%,7% 65%,1% 58%,5% 49%,2% 40%,8% 33%,7% 24%,15% 19%,18% 11%,27% 10%,33% 3%,42% 5%)}
 .seal svg{width:52px;height:30px;margin:0 auto 4px;display:block}
 .seal b{font:400 17px/1 var(--serif);color:#3a250a;letter-spacing:.14em}
-.seal .burst{position:absolute;inset:-60px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,130,.55) 0 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:spin 12s linear infinite}
+.seal .burst{will-change:transform;position:absolute;inset:-60px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,130,.55) 0 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:spin 12s linear infinite}
 .seal:hover .wax{animation-duration:.8s}
 .seal:focus{outline:none}.seal:focus-visible .wax{box-shadow:0 0 0 3px #0b0a08,0 0 0 6px var(--gh),0 0 40px rgba(255,200,100,.7)}
 @keyframes beat{0%,100%{scale:1}12%{scale:1.1}24%{scale:.97}36%{scale:1.06}}
@@ -251,18 +251,18 @@ animation:chase 1.4s steps(3) infinite,rise 1s .15s both}
 .mq-logo{height:40px;width:auto;margin:0 auto;display:block}
 .mq-t{margin:6px 0 0;font:400 clamp(48px,9vw,78px)/1.05 var(--script);padding:0 .15em;
 background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 150% 0/250% 100%,linear-gradient(180deg,#fff4cc 0%,#f0cd78 40%,#b8832e 68%,#ffe39a 100%);
--webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,200,110,.5)) drop-shadow(0 2px 1px rgba(0,0,0,.9));animation:shine 4s ease-in-out 1s infinite}
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out 1s infinite}
 .mq-s{margin:8px 0 0;font:400 clamp(13px,2.4vw,17px)/1.4 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .mq-s span{font:400 1.6em/1 var(--script);text-transform:none;letter-spacing:0;color:var(--gh)}
 .mq-s sup{font-size:.6em}
 .iw{position:absolute;bottom:0;z-index:2;transition:translate 1s cubic-bezier(.6,0,.3,1) .1s,opacity .8s .3s}
 .iw.l{left:max(1vw,calc(50% - 660px))}.iw.r{right:max(1vw,calc(50% - 660px))}
 .iw img{display:block;height:min(86vh,820px);width:auto;max-width:none;transform-origin:50% 100%;
-filter:drop-shadow(0 0 1.5px rgba(255,226,160,.6)) drop-shadow(0 0 30px rgba(255,190,90,.25)) drop-shadow(0 30px 30px rgba(0,0,0,.7));
+will-change:transform;
 animation:inL 1.4s cubic-bezier(.2,.8,.2,1) .35s both,breathe 7s ease-in-out 2s infinite}
 .iw.r img{animation-name:inR,breathe;animation-delay:.5s,2.5s}
-.ispot{position:absolute;top:-10%;width:60vw;height:130vh;z-index:1;pointer-events:none;mix-blend-mode:screen;
-background:conic-gradient(from 168deg at 50% 0,transparent 0deg,rgba(255,214,150,.22) 10deg,rgba(255,214,150,.06) 20deg,transparent 24deg);filter:blur(6px);animation:sweep 7s ease-in-out infinite alternate}
+.ispot{position:absolute;top:-10%;width:60vw;height:130vh;z-index:1;pointer-events:none;will-change:transform;
+background:conic-gradient(from 168deg at 50% 0,transparent 0deg,rgba(255,214,150,.16) 8deg,rgba(255,214,150,.05) 18deg,transparent 24deg);animation:sweep 7s ease-in-out infinite alternate}
 .ispot.l{left:-14vw;rotate:-14deg}.ispot.r{right:-14vw;rotate:14deg;animation-delay:-3.5s}
 @keyframes sweep{to{rotate:0deg}}
 #intro.gone .iw.l{translate:-70vw 0;opacity:0}#intro.gone .iw.r{translate:70vw 0;opacity:0}
@@ -321,6 +321,7 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
 
 @keyframes pulse{from{opacity:.9;scale:1}to{opacity:0;scale:1.35}}
 @keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.paused *,.paused{animation-play-state:paused!important}
 @keyframes fanin{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise,.figL,.figR,.rv{opacity:1!important;translate:none!important;transform:none!important}#doors,#glitter{display:none}}
 </style>
@@ -352,8 +353,8 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
 <!-- ============ OPENING ============ -->
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
  <div class="ispot l" aria-hidden="true"></div><div class="ispot r" aria-hidden="true"></div>
- <div class="iw l" aria-hidden="true"><img src="assets/lady.webp" width="506" height="1400" alt=""><i class="twk" style="left:91%;top:14%"></i></div>
- <div class="iw r" aria-hidden="true"><img src="assets/gent.webp" width="519" height="1400" alt=""><i class="twk" style="left:23%;top:11%;animation-delay:1.2s"></i></div>
+ <div class="iw l" aria-hidden="true"><img src="assets/lady.webp" width="550" height="1380" alt=""><i class="twk" style="left:85%;top:16%"></i></div>
+ <div class="iw r" aria-hidden="true"><img src="assets/gent.webp" width="562" height="1380" alt=""><i class="twk" style="left:27%;top:13%;animation-delay:1.2s"></i></div>
  <div class="stage">
   <img class="ifan l" src="assets/fan.webp" width="1000" height="816" alt="">
   <img class="ifan r" src="assets/fan.webp" width="1000" height="816" alt="">
@@ -391,7 +392,7 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
 <!-- ============ HERO CARD ============ -->
 <section class="hero" id="top" aria-labelledby="heroT">
  <div class="card">
-  <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><g id="ray"><path d="M0 0L-3 -100H3Z" fill="#d9b35f" opacity=".16"/></g><g id="rays8"><use href="#ray"/><use href="#ray" transform="rotate(7.5)"/><use href="#ray" transform="rotate(15)"/><use href="#ray" transform="rotate(22.5)"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(37.5)"/></g><use href="#rays8" transform="rotate(45)"/><use href="#rays8" transform="rotate(90)"/><use href="#rays8" transform="rotate(135)"/><use href="#rays8" transform="rotate(180)"/><use href="#rays8" transform="rotate(225)"/><use href="#rays8" transform="rotate(270)"/><use href="#rays8" transform="rotate(315)"/></svg>
+  <div class="rays" aria-hidden="true"></div>
   <div class="glow" style="left:-120px;top:20%"></div><div class="glow" style="right:-120px;top:10%;animation-delay:-2s"></div>
   <img class="hfan l" aria-hidden="true" src="assets/fan.webp" width="1000" height="816" alt=""><img class="hfan r" aria-hidden="true" src="assets/fan.webp" width="1000" height="816" alt="">
   <svg class="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -406,7 +407,7 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
 
   <div class="grid">
    <!-- LADY: flapper Filipiniana terno -->
-   <div class="person figL"><img src="assets/lady.webp" width="506" height="1400" alt="A lady in an ivory piña Filipiniana terno with butterfly sleeves, a beaded gold-and-black fringe saya, pearls and a feathered headband, raising a champagne coupe"><i class="twk" style="left:91%;top:14%"></i><i class="twk" style="left:40%;top:4%;animation-delay:1.7s"></i></div>
+   <div class="person figL"><img src="assets/lady.webp" width="550" height="1380" alt="A lady in an ivory piña Filipiniana terno with butterfly sleeves, a beaded gold-and-black fringe saya, pearls and a feathered headband, raising a champagne coupe"><i class="twk" style="left:85%;top:16%"></i><i class="twk" style="left:40%;top:4%;animation-delay:1.7s"></i></div>
 
    <!-- CENTER COPY -->
    <div class="center">
@@ -431,7 +432,7 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
    </div>
 
    <!-- GENT: Gatsby barong -->
-   <div class="person figR"><img src="assets/gent.webp" width="519" height="1400" alt="A gentleman in an embroidered piña Barong Tagalog, black tuxedo trousers and a fedora with a gold band, raising a champagne coupe"><i class="twk" style="left:23%;top:11%;animation-delay:.9s"></i><i class="twk" style="left:56%;top:32%;animation-delay:2.4s"></i></div>
+   <div class="person figR"><img src="assets/gent.webp" width="562" height="1380" alt="A gentleman in an embroidered piña Barong Tagalog, black tuxedo trousers and a fedora with a gold band, raising a champagne coupe"><i class="twk" style="left:27%;top:13%;animation-delay:.9s"></i><i class="twk" style="left:56%;top:32%;animation-delay:2.4s"></i></div>
   </div>
  </div>
 </section>
@@ -581,7 +582,7 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
  if(seen||location.hash){intro.remove();doors.remove();document.body.classList.add('open');burst(0)}else{
   intro.hidden=false;behind.forEach(el=>el.inert=true);btn.focus({preventScroll:true});
   const open=()=>{if(intro.classList.contains('gone'))return;intro.classList.add('gone');behind.forEach(el=>el.inert=false);try{sessionStorage.setItem('jciCdoOpened','1')}catch(e){}
-   setTimeout(()=>{document.body.classList.add('open');burst(110)},1900);setTimeout(()=>{intro.remove();doors.remove()},3800)};
+   setTimeout(()=>{document.body.classList.add('open');burst(90)},1900);setTimeout(()=>{intro.remove();doors.remove()},3800)};
   btn.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Escape')open()});
  }
 
@@ -594,27 +595,24 @@ body.open .toast{animation:toast 4s ease-in-out 2.6s infinite}
   $('cd').textContent=D;$('ch').textContent=pad(H);$('cm').textContent=pad(M);$('cs').textContent=pad(Math.floor(d/1e3))};
  tick();timer=setInterval(tick,1000);
 
-/* gold glitter: burst on open, then gentle dust */
+/* gold glitter: one short burst when the doors open, then the loop stops */
  function burst(n){
-  const cv=document.getElementById('glitter');if(reduce||!cv.getContext)return;const cx=cv.getContext('2d');
-  let W,H,ps=[];const dpr=Math.min(devicePixelRatio||1,2);
-  const size=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr};size();addEventListener('resize',size);
-  const cols=['#fbe9b0','#d9b35f','#f6e1a0','#b8892f','#fff6cf'];
-  const add=(x,y,burstMode)=>{const a=Math.random()*Math.PI*2,v=burstMode?(4+Math.random()*9)*dpr:(.2+Math.random()*.5)*dpr;
-   ps.push({x,y,vx:Math.cos(a)*v,vy:burstMode?Math.sin(a)*v-5*dpr:-v,s:(1.4+Math.random()*3)*dpr,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*5|0],life:burstMode?140+Math.random()*80:300,t:0,b:burstMode,shape:Math.random()<.5})};
-  for(let i=0;i<n;i++)add(W/2,H*.45,true);
-  let last=0;
-  const loop=ts=>{cx.clearRect(0,0,W,H);
-   if(ts-last>260&&ps.length<45){last=ts;add(Math.random()*W,H+10,false)}
-   ps=ps.filter(p=>p.t<p.life);
-   for(const p of ps){p.t++;if(p.b){p.vy+=.18*dpr;p.vx*=.985;p.vy*=.985}p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
-    const al=Math.min(1,(p.life-p.t)/40)*(p.b?1:.55);cx.globalAlpha=al;cx.fillStyle=p.c;
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
-    if(p.shape){cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}else{cx.beginPath();cx.moveTo(0,-p.s);cx.lineTo(p.s/2,0);cx.lineTo(0,p.s);cx.lineTo(-p.s/2,0);cx.fill()}
-    cx.restore()}
-   cx.globalAlpha=1;requestAnimationFrame(loop)};
+  const cv=document.getElementById('glitter');if(reduce||!n||!cv||!cv.getContext)return;const cx=cv.getContext('2d');
+  const dpr=Math.min(devicePixelRatio||1,1.5),W=cv.width=innerWidth*dpr,H=cv.height=innerHeight*dpr;
+  const cols=['#fbe9b0','#d9b35f','#f6e1a0','#b8892f','#fff6cf'];let ps=[];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*8)*dpr;
+   ps.push({x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5*dpr,s:(2+Math.random()*3)*dpr,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*5|0],life:110+Math.random()*60,t:0})}
+  const loop=()=>{cx.clearRect(0,0,W,H);ps=ps.filter(p=>p.t<p.life);
+   for(const p of ps){p.t++;p.vy+=.18*dpr;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    cx.globalAlpha=Math.min(1,(p.life-p.t)/40);cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+   if(ps.length)requestAnimationFrame(loop);else cv.remove()};
   requestAnimationFrame(loop);
  }
+
+ /* pause hero animations when off screen or tab hidden */
+ const hero=document.querySelector('.card');
+ const ho=new IntersectionObserver(es=>es.forEach(e=>hero.classList.toggle('paused',!e.isIntersecting)));ho.observe(hero);
+ document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
 
  /* reveal on scroll */
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
